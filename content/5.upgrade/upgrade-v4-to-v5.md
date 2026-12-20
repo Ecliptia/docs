@@ -189,7 +189,11 @@ await manager.nodes.eject("node-identifier");
 
 In **v5**, the specialized getters `player.lyrics` and `player.listen` have been **removed** from the Player class core.
 
-*   **Lyrics**: Access lyrics directly via the `node.rest.getLyrics(trackId)` instance. 
+*   **Lyrics**: Fetch lyrics through the REST module instead. This is a NodeLink-only feature and takes the encoded track, not a track id.
+
+  ```javascript
+  await node.rest.loadLyrics(track.encoded, "en");
+  ```
 *   **Listen**: Voice receiving logic has been moved to internal `Voice` handling and is no longer exposed through a dedicated getter on the Player.
 
 ::api-section{title="7. Event Payload Standardization"}
